@@ -91,40 +91,31 @@ npm \
 
 ### Documentation
 
-For API documentation
+For the API documentation
 refer to the
 [Process API](
   https://nodejs.org/api/process.html).
 
-Usage manual is located in `man` in reStructured
-text format and can be accessed upon module
-installation with
+The documentation about the browser
+implementation of the `process` module
+functions consult the
+[`docs`](
+  https://github.com/themartiancompany/process-browserify-docs)
+submodule.
+
+#### Manuals
+
+Usage manual is located in the
+[`man`](
+  https://github.com/themartiancompany/process-browserify-man)
+in reStructured text format (to be converted
+into *manual pages* format and can be accessed
+upon module installation with
 
 ```bash
 man \
   "process-browserify"
 ```
-
-If you are looking for an example of how
-to write a full computer application
-composed of only Bash programs and
-Node modules but which runs the
-same and with zero modifications
-regardless of whether it has available
-for display a terminal or a browser window,
-you can look at the
-[Ahsi](
-  https://github.com/themartiancompany/ahsi)
-program, written using the
-[Crash Javascript](
-  https://github.com/themartiancompany/crash-js)
-and
-[Crash Bash](
-  https://github.com/themartiancompany/crash-bash)
-libraries.
-
-Refer to the Ahsi repository for more information
-about installing and running it.
 
 ## License
 
