@@ -31,12 +31,49 @@
 function
   _exit(
     _code) {
-  return _code;
+  throw _code;
+  // return _code;
 };
 
 const
   _echo2 =
     console.error;
+
+function
+  _msg_error(
+    _msg,
+    _exit_code) {
+  let
+    _display_function;
+  const
+    _text =
+      `[process-browserify] ERROR: ${_msg}`);
+  if ( _exit_code === 1 ) {
+    _display_function =
+      _echo2;
+  }
+  if ( _exit_code === 0 ) {
+    _display_function =
+      console.warn;
+  }
+  else {
+    const
+      _msg =
+        "[process-browserify] ERROR: " +
+        "'exit-code' variable for '_msg_error' " +
+        "function takes only 0 or 1 as argument";
+    _echo2(
+      _msg);
+    _exit(
+      1);
+  }
+  _display_function(
+    _text);  
+  if ( _exit_code === 1 ) {
+    _exit(
+      _exit_code);
+  }
+}
 
 function
   _global_get() {
@@ -177,6 +214,9 @@ async function
     "argv"] =
       _argv;
   _process[
+    "browser"] =
+      true;
+  _process[
     "chdir"] =
       _chdir;
   _process[
@@ -191,6 +231,9 @@ async function
   _process[
     "exit"] =
       _exit;
+  _process[
+    "platform"] =
+      "browser";
   _process[
     "stdout"] =
       _stdout;
@@ -246,31 +289,67 @@ async function
   return _process;
 }
 
+const
+  _platform =
+    "browser";
+
 async function
   _process_module_get(
     _module_name) {
   //   _fs_module) {
   let
-    _process;
+    _msg,
+    _process,
+    _process_module_auto_detect_args;
   const
     _fs_module =
       await _fs_module_get();
   const
     _stream_module =
       await _stream_module_get();
+  const
+    _module_name_type =
+      typeof(
+        _module_name);
   if ( _module_name == "" ||
-       typeof(
-         _module_name) === 'undefined' ) {
-    _process =
-      await _process_module_auto_detect(
-        _fs_module,
-        _stream_module);
+       _module_name_type === 'undefined' ) {
+    _process_module_auto_detect_args = [
+      _fs_module,
+      _stream_module,
+    ];
+    try {
+      _process =
+        await _process_module_auto_detect.apply(
+          null,
+          _process_module_auto_detect_args);
+    }
+    catch(
+      _error) {
+      _msg =
+        "Error running '_process_module_auto_detect' " +
+        "with options:";
+      _msg_error(
+        _msg,
+        0);
+      _echo2(
+       _process_module_auto_detect_args); 
+      _echo2(
+        _error);
+      throw _error;
+    }
   }
   else if ( _module_name == 'process-browserify' ) {
-    _process =
-      await _browser_process_module_get(
+    const
+      _browser_process_module_get_args = [
         _fs_module,
-        _stream_module);
+        _stream_module,
+      ];
+    try {
+      _process =
+        await _browser_process_module_get.apply(
+          null
+          _browser_process_module_get_args);
+    }
   }
   else if ( _module_name == 'node:process' ) {
     const
@@ -287,16 +366,19 @@ async function
       _env_get;
   }
   else if ( _module_name == 'process' ) {
+    _process_module_auto_detect_args = [
+      _fs_module,
+      _stream_module,
+    ];
     _process =
-      await _process_module_auto_detect(
-        _fs_module,
-        _stream_module);
+      await _process_module_auto_detect.apply(
+        null,
+        _process_module_auto_detect_args);
   }
   else {
-    const
-      _msg =
-        "Unknown process module " +
-        `'${_module_name}'.`.
+    _msg =
+      "Unknown process module " +
+      `'${_module_name}'.`.
     const
       _error =
       { "msg":
@@ -376,11 +458,28 @@ function
 async function
   _cwd(
     _fs_module) {
-  if ( typeof(
-         _fs_module) == "undefined" ||
+  const
+    _fs_module_type =
+      typeof(
+        _fs_module);
+  if ( _fs_module_type == "undefined" ||
        _fs_module === "" ) {
-    _fs_module =
-      await _fs_module_get();
+    try {
+      _fs_module =
+        await _fs_module_get();
+    }
+    catch(
+      _error) {
+      const
+        _msg =
+          "Error running '_fs_module_get'.";
+      _msg_error(
+        _msg,
+        0);
+      _echo2(
+        _error);
+      throw _error;
+    }
   }
   return _fs_module.CURRENT_DIR;
 }

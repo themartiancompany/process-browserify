@@ -4,7 +4,7 @@
   "description":
     "Platform-independent Process ('process') module.",
   "version":
-    "0.0.12",
+    "0.0.13",
   "homepage":
     "https://github.com/themartiancompany/process-browserify",
   "license":
@@ -25,6 +25,11 @@
     "process",
     "tmcprocess",
     "node:process",
+    "browser",
+    "stdout",
+    "chdir",
+    "cwd",
+    "platform",
     "tmcfs",
     "system",
     "cd",
@@ -82,7 +87,7 @@
     "@eslint/js":
       "^10.0.1",
     "eslint":
-      "^10.9.0",
+      "^10.16.0",
     "fast-uri":
       "^4.1.4",
     "globals":
@@ -90,15 +95,15 @@
     "opfs":
       "npm:@themartiancompany/opfs@^2.0.22",
     "safely-serve":
-      "^0.0.21",
+      "^0.0.27",
     "stream-browserify":
       "^3.0.0",
     "tmcfs":
-      "npm:@themartiancompany/fs@^0.0.27",
+      "npm:@themartiancompany/fs@^0.0.32",
     "web-worker":
       "^1.5.0",
     "webpack":
-      "^5.102.1",
+      "^5.113.0",
     "webpack-cli":
       "^6.0.1"
   },
@@ -110,7 +115,7 @@
     "stream-browserify":
       "^3.0.0",
     "tmcfs":
-      "npm:@themartiancompany/fs@^0.0.27"
+      "npm:@themartiancompany/fs@^0.0.32"
   },
   "overrides": {
     "process":
